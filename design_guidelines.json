@@ -1,0 +1,129 @@
+{
+  "theme": {
+    "name": "Cinematic Luxury",
+    "mode": "dark",
+    "archetype": "5 (Jewel & Luxury + High-End Editorial)",
+    "description": "A fusion of luxury fashion branding, Apple-level UI minimalism, Spotify editorial design, and cinematic storytelling. Premium UI/UX polish, smooth interactions, and immersive presentation."
+  },
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#0a0a0a",
+      "glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A3A3A3",
+      "muted": "#737373"
+    },
+    "accent": {
+      "gold": "#D4AF37",
+      "amber": "#F59E0B",
+      "warm_glow": "rgba(245, 158, 11, 0.15)"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.08)",
+      "highlight": "rgba(212, 175, 55, 0.3)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Bodoni Moda', serif",
+      "body": "'Manrope', sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter uppercase",
+      "h2": "text-4xl sm:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl sm:text-3xl font-medium tracking-tight",
+      "body": "text-base sm:text-lg leading-relaxed text-secondary",
+      "overline": "text-xs sm:text-sm uppercase tracking-[0.2em] text-accent-gold font-semibold"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-6 sm:px-8 lg:px-12",
+    "section_padding": "py-24 sm:py-32 lg:py-40",
+    "glassmorphism": "backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8"
+  },
+  "components": {
+    "navbar": "Sticky, transparent at top, transitioning to glassmorphism on scroll. z-50. Navigation links hidden in hamburger on mobile, visible on desktop.",
+    "buttons": {
+      "primary": "bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-gray-200 transition-colors duration-300",
+      "secondary": "glassmorphism rounded-full px-8 py-4 hover:bg-white/10 transition-colors duration-300",
+      "accent": "bg-gradient-to-r from-amber-500 to-yellow-600 text-white font-semibold rounded-full px-8 py-4 hover:opacity-90 transition-opacity duration-300"
+    },
+    "cards": "Cardless or glassmorphism blocks. No heavy solid backgrounds. 1px subtle border.",
+    "audio_player": "Sticky or fixed minimal glassmorphism bar at bottom, or embedded premium card in Music section. Requires custom animated waveform."
+  },
+  "motion_and_animations": {
+    "library": "framer-motion",
+    "fade_up": {
+      "initial": { "opacity": 0, "y": 40 },
+      "animate": { "opacity": 1, "y": 0 },
+      "transition": { "duration": 0.8, "ease": [0.16, 1, 0.3, 1] }
+    },
+    "stagger": {
+      "container": {
+        "hidden": { "opacity": 0 },
+        "show": {
+          "opacity": 1,
+          "transition": { "staggerChildren": 0.1 }
+        }
+      },
+      "item": {
+        "hidden": { "opacity": 0, "y": 20 },
+        "show": { "opacity": 1, "y": 0, "transition": { "duration": 0.6, "ease": "easeOut" } }
+      }
+    },
+    "parallax": "Use Framer Motion useScroll and useTransform for right-side hero portrait and gallery images.",
+    "hover": "Image zoom inside overflow-hidden containers on hover. Netflix-style expansion for video thumbnails."
+  },
+  "image_urls": {
+    "brand": {
+      "logo": "https://customer-assets.emergentagent.com/job_b4dce826-7c49-4fdc-8fca-fbfef9dae5ff/artifacts/ouz4ijbv_its%20malie%20logo.jpg"
+    },
+    "hero": {
+      "portrait": "https://customer-assets.emergentagent.com/job_b4dce826-7c49-4fdc-8fca-fbfef9dae5ff/artifacts/t67rja55_ChatGPT%20Image%20May%2016%2C%202026%2C%2007_04_21%20PM.png"
+    },
+    "gallery": [
+      "https://images.unsplash.com/photo-1565035010268-a3816f98589a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHw0fHxjb25jZXJ0JTIwcGVyZm9ybWFuY2UlMjBkYXJrfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxjb25jZXJ0JTIwcGVyZm9ybWFuY2UlMjBkYXJrfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1522158637959-30385a09e0da?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwzfHxjb25jZXJ0JTIwcGVyZm9ybWFuY2UlMjBkYXJrfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxjb25jZXJ0JTIwcGVyZm9ybWFuY2UlMjBkYXJrfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85"
+    ],
+    "merch": [
+      "https://images.unsplash.com/photo-1586791400644-b04429f7d808?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxibGFjayUyMGhvb2RpZSUyMG1vY2t1cHxlbnwwfHx8fDE3Nzg5NzM0ODd8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1602848596718-45693ff58c78?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjA2ODl8MHwxfHNlYXJjaHwyfHx2aW55bCUyMHJlY29yZCUyMG1vY2t1cHxlbnwwfHx8fDE3Nzg5NzM0ODd8MA&ixlib=rb-4.1.0&q=85"
+    ],
+    "music_studio": [
+      "https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxyZWNvcmRpbmclMjBzdHVkaW8lMjBtaWNyb3Bob25lfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHxyZWNvcmRpbmclMjBzdHVkaW8lMjBtaWNyb3Bob25lfGVufDB8fHx8MTc3ODk3MzQ4N3ww&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "sections_breakdown": {
+    "hero": "Cinematic full-screen hero. Left: Typography ('it\\'s Malie', 'Faith. Freedom. Legacy.', bio snippet) + CTAs + social icons + animated waveform. Right: Edge-bleed portrait of the artist using the provided mockup image with parallax scroll effect. Soft amber gradient glow behind portrait.",
+    "featured_visuals": "Large YouTube embed in center. Secondary video thumbnails below in a carousel format with Netflix-style scaling on hover.",
+    "editorial_about": "Split-screen layout. Left: Artist portrait (warm-highlight grayscale). Right: Bio with glassmorphism stat cards (Streams, Followers, Shows, Awards), vertical timeline, and 'Read Full Story' CTA.",
+    "premium_music": "Spotify-inspired player. Interactive track cards with album art, play/pause, duration, and share buttons. Animated waveform progress bar. Playlist carousel. Links to streaming platforms (Spotify, Apple Music). Donate/Support CTA.",
+    "photo_gallery": "Masonry grid layout. Magazine-inspired composition. Image lightbox on click. Subtle zoom-in effect on hover.",
+    "merch": "Glassmorphism product cards linking to https://minhizeeshop.etsy.com. Showcase Hoodies, Vinyls, etc. Dark, premium aesthetic.",
+    "booking": "Split layout. Left: Contact info, management details, press kit link. Right: Glassmorphism booking form (Full Name, Event Type, Location, Budget, Date, Additional Details).",
+    "community": "Newsletter signup, VIP fan club info, upcoming events ticker, fan testimonials carousel.",
+    "footer": "Logo watermark in background. Grid of nav links, streaming icons, social icons, newsletter, and copyright."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette: Charcoal/Black base with Warm Gold/Amber accents. NO PURPLE OR TEAL.",
+    "Ensure 'Bodoni Moda' (or imported equivalent display serif) is used for main headings and 'Manrope' for body text.",
+    "Implement glassmorphism heavily using `backdrop-blur-xl bg-white/5 border border-white/10` to achieve the Apple-level UI feel.",
+    "The hero section must replicate the mockup's feel: Left-aligned heavy typography overlapping slightly with the right-aligned edge-bleed sunset portrait.",
+    "Use framer-motion for all scroll animations (fade-up, stagger, parallax).",
+    "Do NOT use the Inter font for any headings.",
+    "All forms and inputs must use customized shadcn components styled with glassmorphism.",
+    "Include 'data-testid' attributes on all interactive elements (buttons, links, form inputs) using kebab-case role-based naming (e.g., 'book-artist-cta', 'play-music-button').",
+    "Ensure responsive design: Stack columns on mobile, use grid-cols-12 on desktop for bento layouts."
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Ensure text over images has sufficient shadow or gradient overlays (e.g., bg-black/40) to maintain legibility.",
+    "testing_attributes": "All interactive elements MUST have a data-testid attribute in kebab-case."
+  }
+}
