@@ -65,7 +65,7 @@ export const Merch = () => {
           </a>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {MERCH.map((m, i) => (
             <motion.a
               key={m.name}
@@ -79,14 +79,19 @@ export const Merch = () => {
               transition={{ duration: 0.6, delay: i * 0.07 }}
               className="glass rounded-xl overflow-hidden group hover-lift block"
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div
+                className="relative aspect-[3/4] overflow-hidden"
+                style={{ backgroundColor: m.bg || "#0a0a0a" }}
+              >
                 <img
                   src={m.img}
                   alt={m.name}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  className={`w-full h-full transition-transform duration-1000 group-hover:scale-110 ${
+                    m.fit === "contain" ? "object-contain p-4" : "object-cover"
+                  }`}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-3 left-3 overline">{m.type}</span>
                 <span className="absolute top-3 right-3 w-9 h-9 rounded-full glass-strong grid place-items-center opacity-0 group-hover:opacity-100 transition-all">
                   <ArrowUpRight size={14} />
