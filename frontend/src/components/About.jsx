@@ -30,12 +30,16 @@ export const About = () => {
           className="lg:col-span-5 relative"
         >
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10">
-            <img
-              src={BRAND.portrait}
-              alt="it's Malie"
-              className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-1000"
-              style={{ filter: "grayscale(60%) sepia(15%) brightness(0.95)" }}
-              loading="lazy"
+            <div
+              className="absolute inset-0 transition-all duration-1000"
+              style={{
+                backgroundImage: `url(${BRAND.portrait})`,
+                backgroundSize: "auto 180%",
+                backgroundPosition: "78% 28%",
+                backgroundRepeat: "no-repeat",
+                filter: "grayscale(55%) sepia(12%) brightness(0.92) contrast(1.05)",
+              }}
+              aria-label="it's Malie portrait"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
@@ -72,55 +76,18 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {STATS.map((s, i) => (
-              <motion.div
-                key={s.label}
-                data-testid={`stat-${s.label.toLowerCase()}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="glass rounded-xl px-5 py-5 hover-lift"
-              >
-                <p className="font-display text-3xl sm:text-4xl gold-text">{s.value}</p>
-                <p className="overline mt-2 opacity-70">{s.label}</p>
-              </motion.div>
-            ))}
+          <div className="mt-10">
+            <a
+              href="#contact"
+              data-testid="about-read-full-story"
+              className="inline-flex items-center gap-3 group"
+            >
+              <span className="overline">Read Full Story</span>
+              <span className="w-12 h-12 rounded-full border border-white/20 grid place-items-center transition-all group-hover:border-[color:var(--gold)] group-hover:text-[color:var(--gold)] group-hover:translate-x-1">
+                <ArrowRight size={16} />
+              </span>
+            </a>
           </div>
-
-          <div className="mt-12">
-            <p className="overline mb-5">Timeline</p>
-            <ol className="space-y-4">
-              {TIMELINE.map((t, i) => (
-                <motion.li
-                  key={t.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="grid grid-cols-[80px_1fr] gap-4 border-b border-white/5 pb-4"
-                >
-                  <span className="font-display text-xl gold-text">{t.year}</span>
-                  <div>
-                    <p className="font-medium text-white/90">{t.title}</p>
-                    <p className="text-sm text-white/55 mt-1">{t.body}</p>
-                  </div>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-
-          <a
-            href="#contact"
-            data-testid="about-read-full-story"
-            className="mt-10 inline-flex items-center gap-3 group"
-          >
-            <span className="overline">Read Full Story</span>
-            <span className="w-12 h-12 rounded-full border border-white/20 grid place-items-center transition-all group-hover:border-[color:var(--gold)] group-hover:text-[color:var(--gold)] group-hover:translate-x-1">
-              <ArrowRight size={16} />
-            </span>
-          </a>
         </motion.div>
       </div>
     </section>

@@ -6,7 +6,6 @@ import { Hero } from "./components/Hero";
 import { FeaturedVisuals } from "./components/FeaturedVisuals";
 import { About } from "./components/About";
 import { Music } from "./components/Music";
-import { Gallery } from "./components/Gallery";
 import { Merch } from "./components/Merch";
 import { Booking } from "./components/Booking";
 import { Community } from "./components/Community";
@@ -21,7 +20,6 @@ function App() {
         <FeaturedVisuals />
         <About />
         <Music />
-        <Gallery />
         <Merch />
         <Booking />
         <Community />

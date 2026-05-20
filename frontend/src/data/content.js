@@ -18,7 +18,6 @@ export const NAV_LINKS = [
   { label: "Music", href: "#music" },
   { label: "Videos", href: "#videos" },
   { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
   { label: "Merch", href: "#merch" },
   { label: "Booking", href: "#booking" },
   { label: "Contact", href: "#contact" },
@@ -34,31 +33,13 @@ export const STREAMING = {
   etsy: "https://minhizeeshop.etsy.com",
 };
 
-// Demo placeholder videos — replace YouTube IDs when real URLs provided.
+// Featured video — single video.
 export const VIDEOS = [
   {
     id: "lMNWziUCv34",
     title: "Head in the Sky",
     subtitle: "Feat. Shez Treble — Official Video",
     thumb: `https://img.youtube.com/vi/lMNWziUCv34/maxresdefault.jpg`,
-  },
-  {
-    id: "9bZkp7q19f0",
-    title: "Studio Sessions",
-    subtitle: "Behind the Sound",
-    thumb: `https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg`,
-  },
-  {
-    id: "JGwWNGJdvx8",
-    title: "Live in Concert",
-    subtitle: "World Tour Highlights",
-    thumb: `https://img.youtube.com/vi/JGwWNGJdvx8/hqdefault.jpg`,
-  },
-  {
-    id: "kJQP7kiw5Fk",
-    title: "Acoustic Cut",
-    subtitle: "Stripped Sessions",
-    thumb: `https://img.youtube.com/vi/kJQP7kiw5Fk/maxresdefault.jpg`,
   },
 ];
 

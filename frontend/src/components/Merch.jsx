@@ -1,82 +1,94 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { MERCH, STREAMING } from "../data/content";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { STREAMING } from "../data/content";
 
 export const Merch = () => {
   return (
     <section
       id="merch"
       data-testid="merch-section"
-      className="relative py-24 sm:py-32 lg:py-40 bg-[#050505]"
+      className="relative py-24 sm:py-32 lg:py-40 bg-[#050505] overflow-hidden"
     >
+      <div
+        className="spotlight"
+        style={{
+          width: 600,
+          height: 600,
+          background: "rgba(245,158,11,0.12)",
+          top: "20%",
+          left: "10%",
+        }}
+      />
       <div
         className="spotlight"
         style={{
           width: 500,
           height: 500,
-          background: "rgba(245,158,11,0.10)",
+          background: "rgba(212,175,55,0.10)",
           bottom: "10%",
-          left: "10%",
+          right: "5%",
         }}
       />
+
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="relative glass-strong rounded-3xl px-6 sm:px-12 lg:px-20 py-16 sm:py-20 lg:py-28 text-center overflow-hidden"
         >
-          <div>
-            <div className="flex items-center gap-4 mb-4">
-              <span className="h-px w-10 bg-[color:var(--gold)]" />
-              <span className="overline">Collection</span>
-            </div>
-            <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl leading-[0.95]">
-              Wear the <span className="font-display italic gold-text">legacy.</span>
-            </h2>
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <span className="h-px w-10 bg-[color:var(--gold)]" />
+            <span className="overline">The Collection</span>
+            <span className="h-px w-10 bg-[color:var(--gold)]" />
           </div>
-          <a
-            href={STREAMING.etsy}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="shop-collection-cta"
-            className="btn-gold"
-          >
-            Shop Collection <ArrowUpRight size={14} />
-          </a>
-        </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          {MERCH.map((m, i) => (
-            <motion.a
-              key={m.name}
+          <h2 className="font-condensed text-5xl sm:text-6xl lg:text-8xl leading-[0.95]">
+            Wear the <span className="font-display italic gold-text">legacy.</span>
+          </h2>
+
+          <p className="mt-6 max-w-2xl mx-auto text-white/65 text-base sm:text-lg leading-relaxed">
+            Hoodies, vinyls, tees, posters, and signature pieces — handpicked to carry the
+            sound. Every drop is crafted to outlast the season.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <a
               href={STREAMING.etsy}
               target="_blank"
               rel="noopener noreferrer"
-              data-testid={`merch-card-${i}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.07 }}
-              className="glass rounded-xl overflow-hidden group hover-lift"
+              data-testid="shop-collection-cta"
+              className="btn-gold"
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 overline">{m.type}</span>
-              </div>
-              <div className="p-4 flex items-center justify-between">
-                <div className="min-w-0">
-                  <p className="font-display text-base sm:text-lg truncate">{m.name}</p>
-                  <p className="gold-text text-sm">{m.price}</p>
-                </div>
-                <ArrowUpRight size={16} className="text-white/40 group-hover:text-[color:var(--gold)] transition-colors" />
-              </div>
-            </motion.a>
-          ))}
-        </div>
+              <ShoppingBag size={16} strokeWidth={2} />
+              Shop the Collection
+              <ArrowUpRight size={14} />
+            </a>
+            <a
+              href={STREAMING.etsy}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="shop-url-link"
+              className="text-xs uppercase tracking-[0.22em] text-white/55 hover:text-[color:var(--gold)] transition-colors link-underline"
+            >
+              minhizeeshop.etsy.com
+            </a>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.22em] text-white/40">
+            <span>Hoodies</span>
+            <span className="text-[color:var(--gold)]">·</span>
+            <span>Vinyls</span>
+            <span className="text-[color:var(--gold)]">·</span>
+            <span>T-Shirts</span>
+            <span className="text-[color:var(--gold)]">·</span>
+            <span>Posters</span>
+            <span className="text-[color:var(--gold)]">·</span>
+            <span>Caps</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

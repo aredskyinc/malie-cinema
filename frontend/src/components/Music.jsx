@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Heart, Share2, Download, HandHeart } from "lucide-react";
-import { TRACKS, STREAMING } from "../data/content";
+import { TRACKS } from "../data/content";
 import { Waveform } from "./Waveform";
 
 const fmt = (s) => {
@@ -104,12 +104,6 @@ export const Music = () => {
             <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl leading-[0.95]">
               Press play. <span className="font-display italic gold-text">Feel it.</span>
             </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={STREAMING.spotify} target="_blank" rel="noopener noreferrer" data-testid="stream-spotify" className="btn-ghost text-xs">Spotify</a>
-            <a href={STREAMING.appleMusic} target="_blank" rel="noopener noreferrer" data-testid="stream-apple" className="btn-ghost text-xs">Apple Music</a>
-            <a href={STREAMING.youtubeMusic} target="_blank" rel="noopener noreferrer" data-testid="stream-youtube" className="btn-ghost text-xs">YouTube Music</a>
-            <a href={STREAMING.soundcloud} target="_blank" rel="noopener noreferrer" data-testid="stream-soundcloud" className="btn-ghost text-xs">SoundCloud</a>
           </div>
         </motion.div>
 
