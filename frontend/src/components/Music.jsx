@@ -164,46 +164,7 @@ export const Music = () => {
           </div>
         </motion.div>
 
-        {/* Track list */}
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
-          {TRACKS.map((t, i) => (
-            <motion.div
-              key={t.id}
-              data-testid={`track-card-${i}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.06 }}
-              className={`glass rounded-xl p-4 group hover-lift cursor-pointer ${
-                currentId === t.id ? "border-[color:var(--gold)]/60" : ""
-              }`}
-              onClick={() => togglePlay(t.id)}
-            >
-              <div className="relative aspect-square overflow-hidden rounded-lg">
-                <img src={t.art} alt={t.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <button
-                  className="absolute right-3 bottom-3 w-11 h-11 rounded-full bg-white text-black grid place-items-center opacity-0 group-hover:opacity-100 transition-all"
-                  data-testid={`track-play-${i}`}
-                  aria-label="Play"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    togglePlay(t.id);
-                  }}
-                >
-                  {currentId === t.id && playing ? <Pause size={16} /> : <Play size={16} className="ml-0.5" />}
-                </button>
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <div className="min-w-0">
-                  <p className="font-display text-lg truncate">{t.title}</p>
-                  <p className="text-xs text-white/50 truncate">{t.feat}</p>
-                </div>
-                <span className="text-xs text-white/40 font-mono">{t.duration}</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {/* Track list removed per request */}
 
         <audio
           ref={audioRef}

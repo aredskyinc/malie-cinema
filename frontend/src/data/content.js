@@ -114,19 +114,19 @@ export const MERCH = [
   {
     name: "Faith Vinyl",
     price: "$32",
-    img: "https://images.unsplash.com/photo-1602848596718-45693ff58c78?auto=format&fit=crop&w=900&q=80",
+    img: "https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=900&q=80",
     type: "Vinyl",
   },
   {
     name: "Freedom Tee",
     price: "$45",
-    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+    img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80",
     type: "T-Shirt",
   },
   {
     name: "Tour Poster",
     price: "$22",
-    img: "https://images.unsplash.com/photo-1551772774-d56275f78bf2?auto=format&fit=crop&w=900&q=80",
+    img: "https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=900&q=80",
     type: "Poster",
   },
   {
