@@ -69,10 +69,10 @@ export const About = () => {
 
           <div className="mt-8 space-y-5 text-white/70 text-base sm:text-lg leading-relaxed max-w-2xl">
             <p>
-              From the corners of underground scenes to international stages, it&apos;s Malie has carved a sound that bridges devotion and rebellion — a soulful resonance that refuses to fade.
+              From the streets of Paterson, New Jersey to Norfolk, Virginia, Malie has built a sound rooted in resilience, purpose, and truth — a soulful resonance that continues to echo through every space it touches.
             </p>
             <p>
-              His work is a tapestry of faith, freedom, and unfiltered storytelling. Every record is built like a sermon and felt like a heartbeat — pulling listeners deeper into the moments that shape culture.
+              More than an artist, he is a community leader whose work reflects the realities of the people around him. This music stands as a tribute to the trials and triumphs that shape everyday life, weaving together struggle, growth, loyalty, and hope through unfiltered storytelling. Every record feels lived-in and intentional, capturing the heartbeat of a community while inspiring the next generation to rise beyond their circumstances.
             </p>
           </div>
 
