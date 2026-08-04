@@ -43,7 +43,7 @@ export const VIDEOS = [
   },
 ];
 
-// Demo audio — replace with provided MP3s later.
+// Real audio provided by artist.
 export const TRACKS = [
   {
     id: "t1",
@@ -51,31 +51,7 @@ export const TRACKS = [
     feat: "feat. Shez Treble",
     duration: "3:42",
     art: "https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?auto=format&fit=crop&w=800&q=80",
-    src: "https://cdn.pixabay.com/audio/2022/08/04/audio_2dde668d05.mp3",
-  },
-  {
-    id: "t2",
-    title: "Faith Walk",
-    feat: "Single",
-    duration: "4:01",
-    art: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
-    src: "https://cdn.pixabay.com/audio/2023/06/19/audio_8ec61ed4d5.mp3",
-  },
-  {
-    id: "t3",
-    title: "Legacy",
-    feat: "Single",
-    duration: "3:28",
-    art: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
-    src: "https://cdn.pixabay.com/audio/2024/02/29/audio_b9bd39bfd9.mp3",
-  },
-  {
-    id: "t4",
-    title: "Freedom Riddim",
-    feat: "Single",
-    duration: "3:55",
-    art: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80",
-    src: "https://cdn.pixabay.com/audio/2024/05/22/audio_3437a4b0a8.mp3",
+    src: "https://customer-assets-rejwkqb3.emergentagent.net/job_malie-cinema/artifacts/mt39jlu8_Malie_Head%20in%20the%20Sky%20Mixdown.mp3",
   },
 ];
 
