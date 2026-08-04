@@ -8,9 +8,9 @@ export const BRAND = {
   logo: "https://customer-assets.emergentagent.com/job_b4dce826-7c49-4fdc-8fca-fbfef9dae5ff/artifacts/ouz4ijbv_its%20malie%20logo.jpg",
   portrait:
     "https://customer-assets.emergentagent.com/job_b4dce826-7c49-4fdc-8fca-fbfef9dae5ff/artifacts/t67rja55_ChatGPT%20Image%20May%2016%2C%202026%2C%2007_04_21%20PM.png",
-  email: "booking@itsmalie.com",
-  management: "Management — Minhizee Group",
-  press: "press@itsmalie.com",
+  email: "blackvesselrecords@gmail.com",
+  management: "Management — Black Vessel Records",
+  press: "blackvesselrecords@gmail.com",
 };
 
 export const NAV_LINKS = [

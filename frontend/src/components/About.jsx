@@ -43,10 +43,6 @@ export const About = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
-          <div className="absolute -bottom-6 -right-4 sm:-right-8 glass rounded-2xl px-6 py-4">
-            <p className="overline mb-1">Est.</p>
-            <p className="font-display text-3xl gold-text">2018</p>
-          </div>
         </motion.div>
 
         <motion.div

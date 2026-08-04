@@ -99,7 +99,7 @@ export const Booking = () => {
               <span className="w-10 h-10 grid place-items-center rounded-full glass shrink-0"><MapPin size={14} className="gold-text" /></span>
               <div>
                 <p className="overline mb-1">Based In</p>
-                <p className="text-white/85">Brooklyn — touring worldwide</p>
+                <p className="text-white/85">Norfolk, VA — touring worldwide</p>
               </div>
             </div>
           </div>
