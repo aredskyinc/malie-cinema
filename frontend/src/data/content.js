@@ -11,6 +11,8 @@ export const BRAND = {
   email: "blackvesselrecords@gmail.com",
   management: "Management — Black Vessel Records",
   press: "blackvesselrecords@gmail.com",
+  pressRelease:
+    "https://customer-assets-rejwkqb3.emergentagent.net/job_malie-cinema/artifacts/3f8bmtef_Malie_Complete_PR_Media_Package.pdf",
 };
 
 export const NAV_LINKS = [

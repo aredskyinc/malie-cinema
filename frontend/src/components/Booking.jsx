@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "sonner";
-import { Mail, MapPin, Briefcase, FileText } from "lucide-react";
+import { Mail, MapPin, Briefcase, FileText, Download } from "lucide-react";
 import { BRAND } from "../data/content";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -93,6 +93,24 @@ export const Booking = () => {
               <div>
                 <p className="overline mb-1">Press</p>
                 <a href={`mailto:${BRAND.press}`} className="text-white/85 hover:text-[color:var(--gold)]">{BRAND.press}</a>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <span className="w-10 h-10 grid place-items-center rounded-full glass shrink-0"><Download size={14} className="gold-text" /></span>
+              <div className="min-w-0">
+                <p className="overline mb-1">Press Release</p>
+                <a
+                  href={BRAND.pressRelease}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  data-testid="press-release-download"
+                  className="inline-flex items-center gap-2 text-white/85 hover:text-[color:var(--gold)] transition-colors group"
+                >
+                  <span>Malie — Complete PR Media Package</span>
+                  <span className="text-xs uppercase tracking-[0.2em] gold-text opacity-70 group-hover:opacity-100">PDF</span>
+                </a>
+                <p className="text-xs text-white/45 mt-1">Bio, hi-res photos & quotes</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
