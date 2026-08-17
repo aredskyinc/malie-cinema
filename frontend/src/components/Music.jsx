@@ -157,20 +157,25 @@ export const Music = () => {
           </div>
         </motion.div>
 
-        {/* Now playing card */}
+        {/* Now playing card — wide banner above player */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           data-testid="now-playing-card"
-          className="glass-strong rounded-2xl p-5 sm:p-8 grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-10 items-center"
+          className="glass-strong rounded-2xl overflow-hidden"
         >
-          <div className="relative aspect-square w-44 sm:w-60 mx-auto lg:mx-0 overflow-hidden rounded-xl border border-white/10">
-            <img src={current.art} alt={current.title} className="w-full h-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="relative aspect-[21/9] sm:aspect-[21/8] w-full overflow-hidden border-b border-white/10">
+            <img
+              src={current.art}
+              alt={current.title}
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
           </div>
-          <div>
+          <div className="p-6 sm:p-8 lg:p-10">
             <p className="overline mb-3">Now Playing</p>
             <h3 className="font-display text-3xl sm:text-5xl tracking-tight">{current.title}</h3>
             <p className="text-white/55 mt-2">{current.feat}</p>

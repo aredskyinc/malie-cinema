@@ -54,7 +54,7 @@ export const TRACKS = [
     title: "Head in the Sky",
     feat: "feat. Shez Treble",
     duration: "3:42",
-    art: "https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?auto=format&fit=crop&w=800&q=80",
+    art: "https://customer-assets-rejwkqb3.emergentagent.net/job_malie-cinema/artifacts/bxhc89cf_Its_Malie_Banner_Now_Playing.png",
     src: "https://customer-assets-rejwkqb3.emergentagent.net/job_malie-cinema/artifacts/mt39jlu8_Malie_Head%20in%20the%20Sky%20Mixdown.mp3",
   },
 ];
