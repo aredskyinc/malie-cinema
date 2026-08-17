@@ -26,9 +26,10 @@ export const NAV_LINKS = [
 ];
 
 export const STREAMING = {
-  spotify: "https://open.spotify.com/search/its%20malie",
+  spotify:
+    "https://open.spotify.com/artist/0TgByvp14mLiNciwnc5V5A?si=J3CBbNPgSeGGrsgJX4n3vA",
   appleMusic:
-    "https://music.apple.com/us/album/head-in-the-sky-feat-shez-treble-single/1893977664",
+    "https://music.apple.com/us/artist/ali-spas-its-malie/1893976943",
   youtubeMusic:
     "https://music.youtube.com/watch?v=lMNWziUCv34&si=WBZ9dFbVQJFK_LU2",
   soundcloud: "https://soundcloud.com/search?q=its%20malie",

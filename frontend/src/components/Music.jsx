@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Heart, Share2, Download, HandHeart } from "lucide-react";
-import { TRACKS } from "../data/content";
+import { TRACKS, STREAMING } from "../data/content";
 import { Waveform } from "./Waveform";
 
 const fmt = (s) => {
@@ -104,6 +104,32 @@ export const Music = () => {
             <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl leading-[0.95]">
               Press play. <span className="font-display italic gold-text">Feel it.</span>
             </h2>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={STREAMING.spotify}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="stream-spotify"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
+              >
+                <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
+                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                </span>
+                Spotify
+              </a>
+              <a
+                href={STREAMING.appleMusic}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="stream-apple"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
+              >
+                <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
+                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                </span>
+                Apple Music
+              </a>
+            </div>
           </div>
         </motion.div>
 
