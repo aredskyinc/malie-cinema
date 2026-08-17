@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Play, Pause, Heart, Share2, Download, HandHeart } from "lucide-react";
+import { Play, Pause, Heart, Share2 } from "lucide-react";
 import { TRACKS, STREAMING } from "../data/content";
 import { Waveform } from "./Waveform";
 
@@ -207,8 +207,6 @@ export const Music = () => {
             </div>
 
             <div className="flex flex-wrap gap-3 mt-6">
-              <a href="#contact" data-testid="donate-download" className="btn-gold text-xs"><Download size={14} /> Donate to Download</a>
-              <a href="#contact" data-testid="support-artist" className="btn-ghost text-xs"><HandHeart size={14} /> Support the Artist</a>
               <button onClick={() => share(current)} data-testid="share-track" className="btn-ghost text-xs"><Share2 size={14} /> Share Track</button>
             </div>
           </div>
