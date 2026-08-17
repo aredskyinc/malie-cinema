@@ -129,6 +129,30 @@ export const Music = () => {
                 </span>
                 Apple Music
               </a>
+              <a
+                href={STREAMING.tidal}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="stream-tidal"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
+              >
+                <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
+                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                </span>
+                Tidal
+              </a>
+              <a
+                href={STREAMING.youtubeMusic}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="stream-youtube-music"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
+              >
+                <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
+                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                </span>
+                YouTube Music
+              </a>
             </div>
           </div>
         </motion.div>

@@ -30,8 +30,9 @@ export const STREAMING = {
     "https://open.spotify.com/artist/0TgByvp14mLiNciwnc5V5A?si=J3CBbNPgSeGGrsgJX4n3vA",
   appleMusic:
     "https://music.apple.com/us/artist/ali-spas-its-malie/1893976943",
+  tidal: "https://tidal.com/artist/78058619/u",
   youtubeMusic:
-    "https://music.youtube.com/watch?v=lMNWziUCv34&si=WBZ9dFbVQJFK_LU2",
+    "https://music.youtube.com/channel/UC7xZEav48bs4-SAoRejFT4A?si=bM7qZiFGou5uXIUy",
   soundcloud: "https://soundcloud.com/search?q=its%20malie",
   etsy: "https://minhizeeshop.etsy.com",
 };
