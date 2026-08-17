@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Play, Pause, Heart, Share2 } from "lucide-react";
 import { TRACKS, STREAMING } from "../data/content";
 import { Waveform } from "./Waveform";
+import { StreamLogo } from "./StreamLogo";
 
 const fmt = (s) => {
   if (!s || Number.isNaN(s)) return "0:00";
@@ -113,7 +114,7 @@ export const Music = () => {
                 className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
               >
                 <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
-                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                  <StreamLogo name="spotify" size={14} />
                 </span>
                 Spotify
               </a>
@@ -125,7 +126,7 @@ export const Music = () => {
                 className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
               >
                 <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
-                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                  <StreamLogo name="applemusic" size={14} />
                 </span>
                 Apple Music
               </a>
@@ -137,7 +138,7 @@ export const Music = () => {
                 className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
               >
                 <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
-                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                  <StreamLogo name="tidal" size={14} />
                 </span>
                 Tidal
               </a>
@@ -149,7 +150,7 @@ export const Music = () => {
                 className="group inline-flex items-center gap-3 rounded-full border border-white/15 pl-2 pr-5 py-2 text-xs uppercase tracking-[0.18em] hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-all"
               >
                 <span className="w-8 h-8 rounded-full bg-[color:var(--gold)] text-black grid place-items-center transition-transform group-hover:scale-110">
-                  <Play size={12} className="ml-0.5" strokeWidth={2.5} fill="currentColor" />
+                  <StreamLogo name="youtubemusic" size={14} />
                 </span>
                 YouTube Music
               </a>
