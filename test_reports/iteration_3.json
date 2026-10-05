@@ -1,0 +1,38 @@
+{
+  "summary": "Full end-to-end testing of the new RBAC admin system (Emergent Google auth + /admin dashboard) plus regression on landing + public booking/newsletter. Backend: 25/27 pytest cases PASS (2 intentional SKIPs for logically-unreachable 'last super_admin' guard branches — see RCA). Frontend: /admin/login renders with 'PRIVATE ACCESS.' heading and data-testid='google-signin-btn'; clicking it correctly redirects to https://auth.emergentagent.com/oauth/?redirect=https%3A%2F%2Fmalie-cinema.preview.emergentagent.com%2Fadmin. Unauthenticated /admin → /admin/login. With seeded session cookie, dashboard shows all three sidebar tabs (admin-tab-bookings/newsletter/users), the user's name 'Test Super' and 'SUPER ADMIN' chip in the sidebar footer. Bookings tab has the Name/Email/Event/Location/Received columns. Newsletter tab shows Export CSV button (data-testid='export-csv-btn'). Admins tab: self row has NO role-select / activate / delete controls (self-protection working); a seeded second user (editor, is_active=false) shows Inactive chip, role-select-<id>, toggle-active-<id>, and delete '×' with proper testids. Changing role via <select> to 'admin' calls PATCH /api/admin/users/<id>/role and UI reflects the new ADMIN chip; clicking Activate flips is_active and the button toggles to Deactivate. admin-logout logs out and redirects to /admin/login, and re-visiting /admin after logout redirects back (session invalidated). Landing page regression intact: 'SOUND THAT MOVES CULTURE.' hero, 'HEAD IN THE SKY' now-playing bar, booking-form, newsletter-form all render. All test seed data cleaned (users=0, sessions=0) so the user's first real Google sign-in will correctly bootstrap as super_admin.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/admin/users/{id}/role & DELETE /api/admin/users/{id}", "issue": "The 'last active super_admin' demote/delete guard (server.py L286-290, L315-318) is logically unreachable: the caller must already be an active super_admin, so `remaining = count({role:super_admin, is_active:true, user_id:{$ne:target}})` is always ≥1 when caller != target; and when caller == target the earlier self-check (400) short-circuits. The specification wanted this 400 to be reachable, but with current logic it is dead code. Not a security issue (self-protection still holds) but the error branch is untestable and misleading."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_auth_rbac.py",
+    "/app/backend/tests/test_backend_api.py",
+    "/app/test_reports/pytest/auth_rbac_results.xml"
+  ],
+  "action_items": [
+    "(Optional, low priority) Consider making the 'last active super_admin' guard reachable, e.g., by scoping the self-check AFTER the last-super-admin check, or by evaluating the guard against the global count including caller when target would become the sole active super_admin after demotion. Current behavior is still safe because self-demote is blocked and caller must be active super_admin."
+  ],
+  "critical_code_review_comments": [
+    "server.py get_current_user: expired-session branch converts naive datetime to UTC-aware (good). However expires_at is written as datetime in /auth/callback but tests seed it as native datetime too — both paths tested. OK.",
+    "server.py admin_update_role: dead 400 branch for last super_admin (see above). Low priority.",
+    "AdminDashboard.jsx: Export CSV button is rendered only when rows>0; empty-state newsletter correctly hides the button. Good UX.",
+    "AuthContext.jsx correctly skips /auth/me when returning from OAuth hash (prevents race). Good.",
+    "AdminLogin.jsx hardcodes `window.location.origin + '/admin'` as redirect — correct per Emergent auth playbook (do NOT change)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_auth_rbac.py (new)"
+  ],
+  "success_rate": {"backend": "100% (25/25 executed, 2 skipped as unreachable by design)", "frontend": "100%"},
+  "seed_data_creation": "Transient Mongo seeds for test_rbac_* users/sessions and ui_test_* super_admin + editor; ALL cleaned at end of run. Final DB state: 0 users / 0 sessions, so the user's first real Google login still becomes super_admin per the first-signup rule.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "RBAC test suite at /app/backend/tests/test_auth_rbac.py uses pymongo to seed users/sessions and Authorization: Bearer <token> to call endpoints. For UI tests, use page.context.add_cookies with domain='malie-cinema.preview.emergentagent.com', secure=True, sameSite='None', path='/'. The <select> inside Admins tab is a native <select>, use page.select_option (not .click on options). Text in admin UI is CSS-uppercased, use case-insensitive text checks. Hero heading is 'PRIVATE ACCESS.' not 'Private access.' due to uppercase CSS. Google button text appears as 'SIGN IN WITH GOOGLE' due to text-transform:uppercase.",
+  "rca of the issue": "No bugs found. Two SKIPs are intentional: the 'cannot demote/delete the last active super_admin' 400 branches in server.py are unreachable given the current flow (caller is always an active super_admin, so count(remaining excluding target) is always ≥1 when caller != target, and self-change is blocked earlier). This is noted as a minor code-review observation, not a defect. Everything else behaves per spec."
+}
